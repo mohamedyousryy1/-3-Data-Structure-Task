@@ -1,30 +1,19 @@
-/*
- * teams.h - صفحة الفرق ولاعبين الفريق
- * الجزء #3
- *
- * الهيدر ده فيه إعلانات دوال الجزء #3 بس، والتنفيذ
- * في ملف teams.c. أي ملف عاوز ينادي الدوال دي
- * يعمل include للهيدر ده.
- */
+/* teams.h - teams page + the players of one team.  Owner: member 3 */
 #ifndef TEAMS_H
 #define TEAMS_H
 
-#include "common.h"
+#include "../1-common-league/common.h"
 
-/* صفحة الفرق */
-Team *addTeam(const char *name, const char *city, const char *stadium);
-int getAllTeams(Team result[]);
-Team *getTeamById(int teamId);
-bool deleteTeam(int teamId);
-void printTeams(void);
+Team     *addTeam(const char *name, const char *city,
+                  const char *stadium);   /* NULL if name taken / full */
+TeamList  getAllTeams(void);
+Team     *getTeamById(int teamId);        /* NULL if not found */
+bool      deleteTeam(int teamId);
+void      printTeams(void);
 
-/* لاعبين الفريق */
-int getPlayersByTeam(int teamId, Player result[]);
-int countTeamPlayers(int teamId);
-void printTeamPlayers(int teamId);
+PlayerList getPlayersByTeam(int teamId);
+void       printTeamPlayers(int teamId);
+int        countTeamPlayers(int teamId);
+void       getTeamsNames(const char *names[]);
 
-/* دوال مساعدة للعرض والترتيب */
-const char *positionName(Position position);
-void sortPlayersByNumber(Player arr[], int count);
-
-#endif /* TEAMS_H */
+#endif
